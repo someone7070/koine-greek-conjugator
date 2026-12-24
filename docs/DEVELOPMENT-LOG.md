@@ -1,0 +1,9 @@
+# Development log
+
+## 2026-12-24 — Initial audit and baseline
+- Owner requested holistic project development, with recovered experiments as references only. Reviewed project handoff/index, original source, prototype, research excerpts, data structure and previous user preferences.
+- Original source archive matched 12/12, reference SHA256SUMS passed, JavaScript syntax and local temporary static build passed.
+- Reproduced legacy membership/order grading defects, counted 45 expanded deck targets (at least 11 explicit distractor records), 50 bilingual pairs and 55 match pairs (duplicate “child”).
+- Wrote initial audit, proposed roadmap and open decisions. No implementation changes, no public deployment, no agent dispatch or corpus import.
+- Baseline source retained in local Git; historical reference-material remains on disk excluded from tracked files to avoid accidental publication of recovered conversations. No remote configured or pushed by this work. Original ZIP remains alongside project.
+- Next: owner review M1 scope, run a focused data/linguistic verification and frontend/toolchain spike before dispatching implementation.
