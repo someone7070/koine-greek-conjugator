@@ -1,0 +1,7 @@
+# Historical reference archives and recovered private conversations; retained on disk.
+/reference-material/
+/node_modules/
+/build/
+.env
+.env.*
+!.env.example
