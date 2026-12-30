@@ -7,3 +7,6 @@
 - Wrote initial audit, proposed roadmap and open decisions. No implementation changes, no public deployment, no agent dispatch or corpus import.
 - Baseline source retained in local Git; historical reference-material remains on disk excluded from tracked files to avoid accidental publication of recovered conversations. No remote configured or pushed by this work. Original ZIP remains alongside project.
 - Next: owner review M1 scope, run a focused data/linguistic verification and frontend/toolchain spike before dispatching implementation.
+
+## 2026-12-30 — Installable preview (v001)
+Owner requested publication of the existing Greek Conjugator and a phone-installable browser interface like the Hanzi app. Added a standalone web app manifest, scoped service worker, offline shell, app icons, update check and version bar. Retained the original learning screens and exercise logic; relative file URLs allow project-subpath hosting. The known baseline grading/data issues are intentionally not addressed by this release. Pages publishing mirrors only public/ on gh-pages; historical references remain local.

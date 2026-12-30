@@ -1,0 +1,17 @@
+{
+  "name": "Logos — Koine Greek Conjugator",
+  "short_name": "Logos Greek",
+  "description": "Practice Koine Greek conjugation, translation, and vocabulary.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f1e9",
+  "theme_color": "#1f5b58",
+  "lang": "en",
+  "icons": [
+    {"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"./icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}

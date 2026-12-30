@@ -7,3 +7,14 @@
 .submit-button{padding:.85rem 1.3rem;border:1px solid #c7a05b;border-radius:3px;background:#f5ecd8;color:#805f24;font-weight:600}.submit-button:hover{background:#ecdfc2}
 
 .matching-screen{padding:2.8rem 0 3rem;text-align:center}.matching-instruction{color:#80908a}.matching-board{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:620px;margin:2rem auto 1rem}.match-column{display:flex;flex-direction:column;gap:.7rem}.match-button{min-height:58px;padding:.75rem;border:1px solid #cbd6cf;border-radius:3px;background:#fffdf7;color:#31514d;font-size:1rem}.match-button.greek{font:1.35rem Georgia,serif}.match-button:hover:not(:disabled){border-color:#1f5b58}.match-button.selected{border-color:#1f5b58;background:#e5eee8}.match-button.matched{background:#e7ebe8;border-color:#c4cbc6;color:#99a29d;opacity:.7}.match-button.wrong{border-color:#b85f59!important;color:#a2443e;background:#fff5f3!important}.refresh-button{margin-top:1rem;padding:.85rem 1.3rem;border:0;border-radius:3px}.mode-options .mode-card:nth-child(3){grid-column:1/-1;max-width:310px;width:100%;justify-self:center}@media(max-width:520px){.mode-options .mode-card:nth-child(3){grid-column:auto;max-width:none}.matching-board{gap:.6rem}.match-button{font-size:.84rem}.match-button.greek{font-size:1.1rem}}
+
+/* Installable app shell; the pre-existing learning screens are unchanged. */
+.app-shell-bar{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;padding:.5rem max(.75rem,env(safe-area-inset-right)) .5rem max(.75rem,env(safe-area-inset-left));background:#1f5b58;color:#fffdf7;font:600 .88rem system-ui,sans-serif}
+.app-shell-actions{display:flex;gap:.4rem;flex-wrap:wrap}
+.app-shell-actions button{border:1px solid #fffdf7;border-radius:.35rem;background:#fffdf7;color:#1f5b58;padding:.4rem .6rem;min-height:36px;font:600 .76rem system-ui,sans-serif;cursor:pointer}
+.app-shell-actions button[hidden],.app-shell-status[hidden]{display:none!important}
+.app-shell-actions button:focus-visible{outline:2px solid #dfb76c;outline-offset:3px}
+.app-shell-actions button:disabled{opacity:.65;cursor:wait}
+.app-shell-status{margin:0;padding:.5rem .75rem;background:#e5eee8;color:#203c3b;text-align:center;font:.82rem system-ui,sans-serif}
+body{min-height:100dvh;display:flex;flex-direction:column}
+.practice{min-height:0;flex:1}
