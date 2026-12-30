@@ -8,13 +8,13 @@ export function greekVoice(voices){
 export function speakGreek(text,{synth=globalThis.speechSynthesis,Utterance=globalThis.SpeechSynthesisUtterance,onStatus=()=>{}}={}){
  if(!synth||!Utterance){onStatus('Speech is not supported in this browser.');return false;}
  const voice=greekVoice(synth.getVoices());
- if(!voice){onStatus('No Greek voice found. Install Greek in your device text-to-speech settings and try again.');return false;}
+
  synth.cancel();
  const utterance=new Utterance(speechText(text));
- utterance.lang='el-GR';utterance.voice=voice;utterance.rate=0.85;
+ utterance.lang='el-GR';if(voice)utterance.voice=voice;utterance.rate=0.85;
  utterance.onstart=()=>onStatus('Playing Greek pronunciation…');
  utterance.onend=()=>onStatus('');
  utterance.onerror=e=>onStatus(['canceled','interrupted'].includes(e.error)?'':'Greek speech unavailable: '+e.error);
- onStatus('Starting Greek pronunciation…');
+ onStatus(voice?'Starting Greek pronunciation…':'Requesting Greek directly from device…');
  synth.speak(utterance);return true;
 }

@@ -27,3 +27,6 @@ Publication attempt #2111 passed all five tests but failed at commit due to miss
 
 ## v005
 Optional Modern Greek device speech in experimental mode; polytonic normalization for speech only, Greek voice selection, no English-to-Greek answer audio before submission. Browser/voice availability and actual pronunciation require device testing. No paid service or new dependency.
+
+## v006
+Request el-GR directly when browser voice enumeration lacks Greek. Explicit Greek voice still preferred. Device may ignore language or fail; actual pronunciation requires testing.

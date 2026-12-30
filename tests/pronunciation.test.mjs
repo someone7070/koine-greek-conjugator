@@ -14,6 +14,6 @@ test('Greek voice selection and unavailable voice handling',()=>{
  const synth={getVoices:()=>[greek],cancel(){},speak(u){spoken=u;}};
  assert.equal(speakGreek('δοῦλος',{synth,Utterance:U,onStatus:s=>status=s}),true);
  assert.equal(spoken.text,'δούλος');assert.equal(spoken.voice,greek);
- assert.equal(speakGreek('δοῦλος',{synth:{getVoices:()=>[]},Utterance:U,onStatus:s=>status=s}),false);
- assert.match(status,/No Greek voice/);
+ assert.equal(speakGreek('δοῦλος',{synth:{getVoices:()=>[],cancel(){},speak(u){spoken=u;}},Utterance:U,onStatus:s=>status=s}),true);
+ assert.equal(spoken.lang,'el-GR');assert.equal(spoken.voice,undefined);assert.match(status,/Requesting Greek directly/);
 });
