@@ -1,4 +1,4 @@
-import {speakGreek} from './pronunciation.js';
+import {speakGreek,respellGreek} from './pronunciation.js';
 import {makeExercise,gradeExercise,varySentence} from './generator-core.js';
 const $=id=>document.getElementById(id);
 let direction='gr-en',tense='all',exercise=null,chosen=[],checked=false;
@@ -17,7 +17,11 @@ function newExercise(seed=nextSeed(),sentenceId) {
   render();
 }
 function render(){
-  $('gen-speak').hidden=direction==='en-gr'&&!checked;
+  const reveal=direction==='gr-en'||checked;
+  $('gen-speak').hidden=!reveal;
+  $('gen-rate-label').hidden=!reveal;
+  $('gen-guide').hidden=!reveal||!$('gen-guide-toggle').checked;
+  $('gen-guide').textContent=reveal&&$('gen-guide-toggle').checked?respellGreek(exercise.sentence.greek):'';
   $('gen-bank').replaceChildren();
   $('gen-answer').replaceChildren();
   function tile(parent,t,selected){
@@ -59,4 +63,12 @@ $('gen-next').onclick=()=>newExercise();
 
 $('gen-vary').onclick=()=>{const seed=nextSeed();const variant=varySentence({sentenceId:exercise.sentenceId,seed});tense='all';$('gen-tense').value=tense;newExercise(seed,variant.id);};
 
-$('gen-speak').onclick=()=>{if(exercise&&(direction==='gr-en'||checked))speakGreek(exercise.sentence.greek,{onStatus:message=>$('gen-speech-status').textContent=message});};
+$('gen-speak').onclick=()=>{if(exercise&&(direction==='gr-en'||checked))speakGreek(exercise.sentence.greek,{rate:Number($('gen-rate').value),onStatus:message=>$('gen-speech-status').textContent=message});};
+
+function preference(key,fallback){try{return localStorage.getItem(key)??fallback;}catch{return fallback;}}
+function savePreference(key,value){try{localStorage.setItem(key,value);}catch{}}
+$('gen-guide-toggle').checked=preference('logos-guide','true')==='true';
+$('gen-rate').value=preference('logos-rate','0.85');
+if(!$('gen-rate').value)$('gen-rate').value='0.85';
+$('gen-guide-toggle').onchange=()=>{savePreference('logos-guide',String($('gen-guide-toggle').checked));if(exercise)render();};
+$('gen-rate').onchange=()=>savePreference('logos-rate',$('gen-rate').value);
