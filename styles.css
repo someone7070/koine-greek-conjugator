@@ -18,3 +18,16 @@
 .app-shell-status{margin:0;padding:.5rem .75rem;background:#e5eee8;color:#203c3b;text-align:center;font:.82rem system-ui,sans-serif}
 body{min-height:100dvh;display:flex;flex-direction:column}
 .practice{min-height:0;flex:1}
+
+/* The experimental mode is visually distinct without changing existing drills. */
+.mode-options .mode-card:nth-child(3){grid-column:auto;max-width:none;width:100%}
+#generator-mode{border-color:#8a8567;background:#f9f6ea}
+#gen-tense{padding:.55rem;border:1px solid #cbd6cf;background:#fffdf7;border-radius:.25rem;color:#31514d}
+.generator-screen .parser-word{min-height:44px}
+.generator-screen .parser-word:disabled{opacity:.4}
+.gen-assembled{min-height:68px;display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center;align-items:center}
+.gen-analysis{background:#fffdf7;border:1px solid #cbd6cf;padding:.65rem 1rem;margin:1rem auto;text-align:left}
+.gen-analysis p{margin:.4rem 0;overflow-wrap:anywhere}
+.gen-analysis details{font-size:.9rem}
+.generator-screen .feedback{height:auto;min-height:2rem}
+@media(max-width:520px){.generator-screen .actions{flex-wrap:wrap}}
