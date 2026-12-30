@@ -37,3 +37,6 @@ node --test tests/generator.test.mjs
 ```
 
 Use CLI discovery for the grading request, supported filters and batch limits. Seeds make exercises reproducible without any AI provider or network service. This experiment does not affect original-mode progress.
+
+## v003
+Use Change grammatical form to vary number and tense while preserving vocabulary. CLI: sentence.vary accepts sentenceId and seed; exercise.next and exercise.grade accept sentenceId. Future tense is now supported.

@@ -59,5 +59,18 @@ test('direction, tense, discovery and bounded batch contract',()=>{
   assert.equal(q.answer,undefined);
   const ex=makeExercise(req);
   assert.equal(execute({op:'exercise.grade',...req,tiles:select(ex,ex.answer)}).correct,true);
-  assert.equal(execute({op:'capabilities.list'}).operations.length,4);
+  assert.equal(execute({op:'capabilities.list'}).operations.length,5);
+});
+
+test('variations preserve vocabulary and change grammatical form',()=>{
+ for(const original of enumerateSentences()){
+  const changed=execute({op:'sentence.vary',sentenceId:original.id,seed:42});
+  assert.notEqual(changed.id,original.id);
+  assert.equal(changed.subject.id,original.subject.id);
+  assert.equal(changed.object?.id,original.object?.id);
+  assert.equal(changed.verb.split('-')[0],original.verb.split('-')[0]);
+  const ex=makeExercise({seed:42,sentenceId:changed.id,direction:'en-gr'});
+  assert.equal(ex.sentence.id,changed.id);
+  assert.equal(gradeExercise(ex,select(ex,ex.answer)).correct,true);
+ }
 });

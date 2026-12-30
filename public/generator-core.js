@@ -36,7 +36,21 @@ const verbs = [
   verb('pray-present','προσεύχομαι','intransitive','present','middle',['προσεύχεται','προσεύχονται'],['prays','pray']),
   verb('go-present','πορεύομαι','directional','present','middle',['πορεύεται','πορεύονται'],['goes','go'],['place'])
 ];
-const TENSES=['all','present','aorist'];
+// Explicit future forms, sharing the same semantic frames.
+for(const [base,gr,en] of [
+ ['send-present',['πέμψει','πέμψουσιν'],'send'],
+ ['eat-present',['φάγεται','φάγονται'],'eat'],
+ ['drink-present',['πίεται','πίονται'],'drink'],
+ ['walk-present',['περιπατήσει','περιπατήσουσιν'],'walk'],
+ ['pray-present',['προσεύξεται','προσεύξονται'],'pray'],
+ ['go-present',['πορεύσεται','πορεύσονται'],'go'],
+ ['love-present',['ἀγαπήσει','ἀγαπήσουσιν'],'love'],
+ ['see-aorist',['ὄψεται','ὄψονται'],'see']
+]){
+ const v=verbs.find(x=>x.id===base);
+ verbs.push({...v,id:base.split('-')[0]+'-future',tense:'future',voice:['eat','drink','pray','go','see'].includes(en)?'middle':'active',gr,en:['will '+en,'will '+en]});
+}
+const TENSES=['all','present','aorist','future'];
 export const directions=['gr-en','en-gr'];
 const normalize = s => s.normalize('NFC').toLocaleLowerCase('el');
 const capital = s => s.charAt(0).toUpperCase()+s.slice(1);
@@ -87,7 +101,7 @@ function render(c) {
   const greekTokens=surface(greekOrder);
   // SVO and VSO are controlled accepted variants, not an arbitrary permutation.
   const alt=surface([pred,...subject.gr,...grTail]);
-  const englishTokens=[...subject.en,v.en[s.num],...enTail];
+  const englishTokens=[...subject.en,...v.en[s.num].split(" "),...enTail];
   const greek=capital(greekTokens.map(t=>t.text).join(' '))+'.';
   const english=capital(englishTokens.join(' '))+'.';
   return {id:[v.id,s.n.id,s.num,o?.n.id??'-',o?.num??'-'].join(':'),origin:'generated',frame:v.frame,tense:v.tense,
@@ -95,7 +109,7 @@ function render(c) {
     verb:v.id,greek,english,greekTokens,englishTokens,greekOrders:[greekTokens,alt].map(a=>a.map(t=>t.text))};
 }
 export function generate({seed=0,tense='all'}={}) {
-  if(!TENSES.includes(tense)) throw new Error('tense must be all, present, or aorist');
+  if(!TENSES.includes(tense)) throw new Error('tense must be all, present, aorist, or future');
   const eligible=combinations.filter(c=>tense==='all'||c.v.tense===tense);
   const random=rng(seed);
   const frames=[...new Set(eligible.map(c=>c.v.frame))];
@@ -106,6 +120,17 @@ export function generate({seed=0,tense='all'}={}) {
   const pool=inFrame.filter(c=>c.v.id===id);
   return render(pool[Math.floor(random()*pool.length)]);
 }
+export function sentenceById(id){
+ const c=combinations.find(c=>[c.v.id,c.s.n.id,c.s.num,c.o?.n.id??'-',c.o?.num??'-'].join(':')===id);
+ if(!c)throw new Error('unknown sentence ID');
+ return render(c);
+}
+export function varySentence({sentenceId,seed=0}={}){
+ const original=sentenceById(sentenceId);
+ const pool=combinations.filter(c=>c.v.id.split('-')[0]===original.verb.split('-')[0] && c.s.n.id===original.subject.id && (c.o?.n.id??null)===(original.object?.id??null)).map(render).filter(x=>x.id!==sentenceId);
+ if(!pool.length)throw new Error('no grammatical variation available');
+ return pool[Math.floor(rng(seed)()*pool.length)];
+}
 export function enumerateSentences() {return combinations.map(render);}
 const distractors={
   'gr-en':['a','with','from','king','voice','they','went','hears','quickly','horse','stones','walks','bread'],
@@ -114,20 +139,20 @@ const distractors={
 const signature=arr=>arr.map(normalize).join('\u0001');
 const same=(a,b)=>signature(a)===signature(b);
 const multiset=arr=>signature([...arr].map(normalize).sort());
-export function makeExercise({seed=0,direction='gr-en',tense='all'}={}) {
+export function makeExercise({seed=0,direction='gr-en',tense='all',sentenceId}={}) {
   if(!directions.includes(direction)) throw new Error('direction must be gr-en or en-gr');
-  const sentence=generate({seed,tense});
+  const sentence=sentenceId===undefined?generate({seed,tense}):sentenceById(sentenceId);
   const greek=direction==='en-gr';
   const answer=greek?sentence.greekOrders[0]:sentence.englishTokens;
   // Alternate order is accepted when it can be built from the provided tiles.
   const accepted=greek?sentence.greekOrders.filter(a=>multiset(a)===multiset(answer)):[answer];
   const extras=shuffle(distractors[direction].filter(t=>!answer.map(normalize).includes(normalize(t))),rng((seed^0xAB12CD34)>>>0)).slice(0,4);
   const bank=shuffle([...answer,...extras].map((text,i)=>({id:'t'+i,text:normalize(text)})),rng((seed^0x5912AE34)>>>0));
-  return {id:'v002:'+seed+':'+direction+':'+tense,seed,direction,tense,origin:'generated',prompt:greek?sentence.english:sentence.greek,bank,answer,accepted,sentence};
+  return {id:'v003:'+seed+':'+direction+':'+tense+':'+sentence.id,seed,direction,tense,sentenceId:sentence.id,origin:'generated',prompt:greek?sentence.english:sentence.greek,bank,answer,accepted,sentence};
 }
 export function publicExercise(exercise) {
-  const {id,seed,direction,tense,origin,prompt,bank}=exercise;
-  return {id,seed,direction,tense,origin,prompt,bank};
+  const {id,seed,direction,tense,sentenceId,origin,prompt,bank}=exercise;
+  return {id,seed,direction,tense,sentenceId,origin,prompt,bank};
 }
 export function gradeExercise(exercise,ids) {
   if(!Array.isArray(ids)||ids.some(id=>typeof id!=='string')) throw new Error('tile IDs must be an array of strings');
@@ -137,20 +162,22 @@ export function gradeExercise(exercise,ids) {
   return {correct,selected,expected:exercise.answer,greek:exercise.sentence.greek,english:exercise.sentence.english,analysis:exercise.sentence.greekTokens,
     explanation:correct?'Correct.':'Not this target construction. Compare the example answer; other Greek word orders may be valid but are not all recognized yet.'};
 }
-export const capabilities={version:'v002',operations:[
+export const capabilities={version:'v003',operations:[
   {op:'capabilities.list',args:{}},
-  {op:'sentence.generate',args:{seed:'uint32',count:'1–500 (optional)',tense:'all|present|aorist (optional)'}},
-  {op:'exercise.next',args:{seed:'uint32',direction:'gr-en|en-gr',tense:'all|present|aorist (optional)'}},
-  {op:'exercise.grade',args:{seed:'uint32',direction:'gr-en|en-gr',tense:'all|present|aorist (optional)',tiles:'array of unique tile IDs'}}
+  {op:'sentence.generate',args:{seed:'uint32',count:'1–500 (optional)',tense:'all|present|aorist|future (optional)'}},
+  {op:'sentence.vary',args:{sentenceId:'existing sentence ID',seed:'uint32'}},
+  {op:'exercise.next',args:{seed:'uint32',direction:'gr-en|en-gr',sentenceId:'optional existing sentence ID',tense:'all|present|aorist|future (optional)'}},
+  {op:'exercise.grade',args:{seed:'uint32',direction:'gr-en|en-gr',sentenceId:'optional existing sentence ID',tense:'all|present|aorist|future (optional)',tiles:'array of unique tile IDs'}}
 ]};
 export function execute(request) {
   if(!request||typeof request!=='object'||Array.isArray(request)) throw new Error('request must be an object');
-  const {op,seed=0,direction='gr-en',tense='all',count=1,tiles}=request;
+  const {op,seed=0,direction='gr-en',tense='all',count=1,tiles,sentenceId}=request;
   switch(op){
     case 'capabilities.list': return capabilities;
     case 'sentence.generate': seedCheck(seed);if(!Number.isInteger(count)||count<1||count>500)throw new Error('count must be 1–500');return Array.from({length:count},(_,i)=>generate({seed:(seed+i)>>>0,tense}));
-    case 'exercise.next': return publicExercise(makeExercise({seed,direction,tense}));
-    case 'exercise.grade': return gradeExercise(makeExercise({seed,direction,tense}),tiles);
+    case 'sentence.vary': return varySentence({sentenceId,seed});
+    case 'exercise.next': return publicExercise(makeExercise({seed,direction,tense,sentenceId}));
+    case 'exercise.grade': return gradeExercise(makeExercise({seed,direction,tense,sentenceId}),tiles);
     default: throw new Error('unknown operation: '+op);
   }
 }

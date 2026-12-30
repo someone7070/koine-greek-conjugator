@@ -16,3 +16,6 @@ Owner requested publication of the existing Greek Conjugator and a phone-install
 ## 2026-12-30 — v002 experimental sentence generator
 
 Added a fourth, separate mode by owner request. Preserved existing translation exercises and reference materials. Shared deterministic browser/headless generation and grading core; seeded batches, operation discovery, structured errors, two directions, present/aorist options, word-level feedback and retry. The initial curated grammar enumerates 1,810 distinct constructions; 300 seed tests exercise both directions, agreement, semantic restrictions and frame distribution. This is an experimental preview, not a completed curriculum milestone. The morphology and linguistic naturalness have not received independent expert review.
+
+## v003
+Added grammatical variation with preserved vocabulary, future tense, and headless sentence.vary operation. Variation resets the tense filter to Mixed. All 2872 constructions tested for variation; independent linguistic review remains pending.
