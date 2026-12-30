@@ -19,3 +19,8 @@ Added a fourth, separate mode by owner request. Preserved existing translation e
 
 ## v003
 Added grammatical variation with preserved vocabulary, future tense, and headless sentence.vary operation. Variation resets the tense filter to Mixed. All 2872 constructions tested for variation; independent linguistic review remains pending.
+
+## v004
+Added same-vocabulary case, number, article and tense distractors in both directions; two secondary vocabulary distractors. No change to accepted constructions.
+
+Publication attempt #2111 passed all five tests but failed at commit due to missing Git author identity. Retrying with explicit per-command identity.

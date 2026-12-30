@@ -74,3 +74,17 @@ test('variations preserve vocabulary and change grammatical form',()=>{
   assert.equal(gradeExercise(ex,select(ex,ex.answer)).correct,true);
  }
 });
+
+test('grammar distractors contrast number case and tense in both directions',()=>{
+ const sentenceId='send-future:apostle:0:apostle:1';
+ for(const direction of ['en-gr','gr-en']){
+  const ex=makeExercise({seed:42,sentenceId,direction});
+  const words=ex.bank.map(t=>t.text);
+  for(const word of direction==='en-gr'?['ἀπόστολοι','ἀπόστολον','πέμπει','ἔπεμψεν','πέμψουσιν']:['sends','sent','send'])
+   assert.ok(words.includes(word),word);
+  assert.equal(gradeExercise(ex,select(ex,ex.answer)).correct,true);
+  const wrong=ex.bank.find(t=>!ex.answer.includes(t.text));
+  const ids=select(ex,ex.answer);ids[0]=wrong.id;
+  assert.equal(gradeExercise(ex,ids).correct,false);
+ }
+});
