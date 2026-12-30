@@ -42,3 +42,6 @@ Components and contracts:
 
 ## Suggested implementation workflow after approval
 First agree sample lesson/construction/assessment contract and test fixtures; then dispatch bounded work packages in separate branches/worktrees: content/curriculum audit; independent morphology and corpus/rights research; domain prototype; UI/learner state; independent test/review on integrated slice. Each task specifies files, inputs, acceptance tests, non-goals, evidence and failure handling. Keep author and reviewer distinct; no agent treats old proposals or this roadmap as authority without owner approval.
+
+## Owner-approved addition — dual-interface architecture (2026-12-30)
+The human GUI and a non-graphical, self-discoverable, model-independent AI interface are first-class adapters of a shared core. M1 must include a headless CLI/structured JSON operation registry for its learning loop, with parity tests for the meaningful GUI operations, state inspection, deterministic behavior, validation, meaningful errors and batch access. See DUAL-INTERFACE.md for requirements and proposed operation examples. Remote access and shared profiles must respect explicit authorization; no private learner data is served by static Pages. This is not an optional late-stage feature.

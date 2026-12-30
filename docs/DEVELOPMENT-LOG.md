@@ -10,3 +10,4 @@
 
 ## 2026-12-30 — Installable preview (v001)
 Owner requested publication of the existing Greek Conjugator and a phone-installable browser interface like the Hanzi app. Added a standalone web app manifest, scoped service worker, offline shell, app icons, update check and version bar. Retained the original learning screens and exercise logic; relative file URLs allow project-subpath hosting. The known baseline grading/data issues are intentionally not addressed by this release. Pages publishing mirrors only public/ on gh-pages; historical references remain local.
+- Owner approved dual-interface architecture as mandatory for future development (K-08); documented in DUAL-INTERFACE.md and added to M1 acceptance. Existing v001 is a preview only, no headless interface yet.

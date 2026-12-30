@@ -13,3 +13,6 @@ All items below are proposed, not binding until approved.
 | K-07 | Name Logos is provisional; no branding or commercialization decision. | Open |
 
 Questions to return to owner before irreversible commitments: approve or adjust M1; whether beginner path should use explicit grammar-first or phrase-first emphasis (recommended hybrid); select initial text edition after comparative content/license audit; pronunciation policy (not required for M1); preferred data editing workflow once schema demonstrated.
+
+## Approved owner requirement, 2026-12-30
+K-08 — Dual-interface architecture is mandatory from Milestone 1 onward. See DUAL-INTERFACE.md. All meaningful operations must have equivalent authorized human and AI access using one application core; the CLI/protocol is not a GUI automation layer. Exact technological choices remain open.
