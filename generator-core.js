@@ -146,9 +146,34 @@ export function makeExercise({seed=0,direction='gr-en',tense='all',sentenceId}={
   const answer=greek?sentence.greekOrders[0]:sentence.englishTokens;
   // Alternate order is accepted when it can be built from the provided tiles.
   const accepted=greek?sentence.greekOrders.filter(a=>multiset(a)===multiset(answer)):[answer];
-  const extras=shuffle(distractors[direction].filter(t=>!answer.map(normalize).includes(normalize(t))),rng((seed^0xAB12CD34)>>>0)).slice(0,4);
+  // Prefer inflectional contrasts over unrelated vocabulary. Preserve accents
+  // appropriate to the position of the target token.
+  const random=rng((seed^0xAB12CD34)>>>0);
+  const used=new Set(answer.map(normalize));
+  const extras=[];
+  function add(t){if(t && !used.has(normalize(t))){used.add(normalize(t));extras.push(t);}}
+  if(greek){
+    for(const [i,t] of sentence.greekTokens.entries()){
+      const pos=t.features.pos;
+      const n=nouns.find(n=>n.forms[0]===t.lemma);
+      const v=verbs.find(v=>v.id===sentence.verb);
+      let pool=pos==='noun'&&n?n.forms:pos==='article'?articles[t.features.gender]:
+        pos==='verb'?verbs.filter(x=>x.id.split('-')[0]===v.id.split('-')[0]).flatMap(x=>x.gr):[];
+      pool=[...new Set(pool.filter(Boolean).map(x=>i<answer.length-1?grave(x):x))];
+      for(const x of shuffle(pool,random))add(x);
+    }
+  }else{
+    for(const id of [sentence.subject.id,sentence.object?.id]){
+      const n=nouns.find(n=>n.id===id);
+      if(n)for(const x of n.en)add(x);
+    }
+    const v=verbs.find(v=>v.id===sentence.verb);
+    for(const x of verbs.filter(x=>x.id.split('-')[0]===v.id.split('-')[0]).flatMap(x=>x.en.flatMap(y=>y.split(' '))))add(x);
+  }
+  // Keep a small vocabulary challenge, without crowding out grammar.
+  for(const x of shuffle(distractors[direction],random).filter(x=>!used.has(normalize(x))).slice(0,2))add(x);
   const bank=shuffle([...answer,...extras].map((text,i)=>({id:'t'+i,text:normalize(text)})),rng((seed^0x5912AE34)>>>0));
-  return {id:'v003:'+seed+':'+direction+':'+tense+':'+sentence.id,seed,direction,tense,sentenceId:sentence.id,origin:'generated',prompt:greek?sentence.english:sentence.greek,bank,answer,accepted,sentence};
+  return {id:'v004:'+seed+':'+direction+':'+tense+':'+sentence.id,seed,direction,tense,sentenceId:sentence.id,origin:'generated',prompt:greek?sentence.english:sentence.greek,bank,answer,accepted,sentence};
 }
 export function publicExercise(exercise) {
   const {id,seed,direction,tense,sentenceId,origin,prompt,bank}=exercise;
@@ -162,7 +187,7 @@ export function gradeExercise(exercise,ids) {
   return {correct,selected,expected:exercise.answer,greek:exercise.sentence.greek,english:exercise.sentence.english,analysis:exercise.sentence.greekTokens,
     explanation:correct?'Correct.':'Not this target construction. Compare the example answer; other Greek word orders may be valid but are not all recognized yet.'};
 }
-export const capabilities={version:'v003',operations:[
+export const capabilities={version:'v004',operations:[
   {op:'capabilities.list',args:{}},
   {op:'sentence.generate',args:{seed:'uint32',count:'1–500 (optional)',tense:'all|present|aorist|future (optional)'}},
   {op:'sentence.vary',args:{sentenceId:'existing sentence ID',seed:'uint32'}},
