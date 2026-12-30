@@ -17,3 +17,9 @@ test('Greek voice selection and unavailable voice handling',()=>{
  assert.equal(speakGreek('δοῦλος',{synth:{getVoices:()=>[],cancel(){},speak(u){spoken=u;}},Utterance:U,onStatus:s=>status=s}),true);
  assert.equal(spoken.lang,'el-GR');assert.equal(spoken.voice,undefined);assert.match(status,/Requesting Greek directly/);
 });
+import {respellGreek} from '../public/pronunciation.js';
+test('English respelling and stress',()=>{
+ assert.equal(respellGreek('ὁ δοῦλος'),'oh DHOO-lohs');
+ assert.equal(respellGreek('βλέπει'),'VLEH-pee');
+ assert.equal(respellGreek('οἱ ἀπόστολοι'),'ee ah-POHS-toh-lee');
+});

@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/><meta name="description" content="Koine Greek flashcard and parser practice"/><meta name="theme-color" content="#1f5b58"/><link rel="manifest" href="./manifest.webmanifest"/><link rel="icon" href="./favicon.svg" type="image/svg+xml"/><link rel="apple-touch-icon" href="./icon-192.png"/><link rel="stylesheet" href="./styles.css"/><title>Logos · Koine Greek</title></head>
 <body>
 <div class="app-shell-bar">
-  <span>Logos · v006</span>
+  <span>Logos · v007</span>
   <div class="app-shell-actions">
     <button id="install-app" type="button" hidden>Install app</button>
     <button id="check-app-update" type="button">Check for updates</button>
@@ -20,7 +20,7 @@
   <div class="parser-direction"><button class="direction active" id="gen-gr-en" aria-pressed="true">Greek → English</button><button class="direction" id="gen-en-gr" aria-pressed="false">English → Greek</button></div>
   <label for="gen-tense">Tense: </label><select id="gen-tense"><option value="all">Mixed</option><option value="present">Present</option><option value="aorist">Aorist</option><option value="future">Future</option></select>
   <p class="sentence-prompt" id="gen-prompt"></p>
-  <button type="button" class="secondary" id="gen-speak" hidden>🔊 Hear Greek</button><p id="gen-speech-status" class="hint" role="status" aria-live="polite"></p>
+  <button type="button" class="secondary" id="gen-speak" hidden>🔊 Hear Greek</button><label id="gen-rate-label"> Speed <select id="gen-rate"><option value="0.5">50%</option><option value="0.7">70%</option><option value="0.85" selected>85%</option><option value="1">100%</option><option value="1.25">125%</option></select></label> <label><input type="checkbox" id="gen-guide-toggle"> Pronunciation guide</label><p id="gen-guide" class="hint" hidden></p><p id="gen-speech-status" class="hint" role="status" aria-live="polite"></p>
   <p class="parser-instruction">Generated practice, not Scripture. Tap words to build the translation.</p>
   <div class="parser-choices" id="gen-bank" aria-label="Word bank"></div>
   <div class="assembled gen-assembled" id="gen-answer" aria-label="Your answer" aria-live="polite"></div>

@@ -30,3 +30,6 @@ Optional Modern Greek device speech in experimental mode; polytonic normalizatio
 
 ## v006
 Request el-GR directly when browser voice enumeration lacks Greek. Explicit Greek voice still preferred. Device may ignore language or fail; actual pronunciation requires testing.
+
+## v007
+Adjustable speech rate and optional English-oriented ecclesiastical pronunciation guide, enabled by default with saved preferences. Answers hidden until submission in English-to-Greek. Shared pronunciation.respell operation. Approximate syllabification and consonants; linguistic review pending. Initial test run stopped on stale command count and delta respelling expectations; corrected before publication.

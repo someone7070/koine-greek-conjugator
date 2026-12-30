@@ -1,3 +1,4 @@
+import {respellGreek} from './pronunciation.js';
 // Experimental authored lexicon and deterministic bilingual construction engine.
 // No external text, runtime AI, browser state, or dependency on the legacy quiz.
 const noun = (id, gender, en, forms, tags) => ({id,gender,en,forms,tags});
@@ -173,7 +174,7 @@ export function makeExercise({seed=0,direction='gr-en',tense='all',sentenceId}={
   // Keep a small vocabulary challenge, without crowding out grammar.
   for(const x of shuffle(distractors[direction],random).filter(x=>!used.has(normalize(x))).slice(0,2))add(x);
   const bank=shuffle([...answer,...extras].map((text,i)=>({id:'t'+i,text:normalize(text)})),rng((seed^0x5912AE34)>>>0));
-  return {id:'v006:'+seed+':'+direction+':'+tense+':'+sentence.id,seed,direction,tense,sentenceId:sentence.id,origin:'generated',prompt:greek?sentence.english:sentence.greek,bank,answer,accepted,sentence};
+  return {id:'v007:'+seed+':'+direction+':'+tense+':'+sentence.id,seed,direction,tense,sentenceId:sentence.id,origin:'generated',prompt:greek?sentence.english:sentence.greek,bank,answer,accepted,sentence};
 }
 export function publicExercise(exercise) {
   const {id,seed,direction,tense,sentenceId,origin,prompt,bank}=exercise;
@@ -187,8 +188,9 @@ export function gradeExercise(exercise,ids) {
   return {correct,selected,expected:exercise.answer,greek:exercise.sentence.greek,english:exercise.sentence.english,analysis:exercise.sentence.greekTokens,
     explanation:correct?'Correct.':'Not this target construction. Compare the example answer; other Greek word orders may be valid but are not all recognized yet.'};
 }
-export const capabilities={version:'v006',operations:[
+export const capabilities={version:'v007',operations:[
   {op:'capabilities.list',args:{}},
+  {op:'pronunciation.respell',args:{text:'Greek text'}},
   {op:'sentence.generate',args:{seed:'uint32',count:'1–500 (optional)',tense:'all|present|aorist|future (optional)'}},
   {op:'sentence.vary',args:{sentenceId:'existing sentence ID',seed:'uint32'}},
   {op:'exercise.next',args:{seed:'uint32',direction:'gr-en|en-gr',sentenceId:'optional existing sentence ID',tense:'all|present|aorist|future (optional)'}},
@@ -199,6 +201,7 @@ export function execute(request) {
   const {op,seed=0,direction='gr-en',tense='all',count=1,tiles,sentenceId}=request;
   switch(op){
     case 'capabilities.list': return capabilities;
+    case 'pronunciation.respell': return {respelling:respellGreek(request.text)};
     case 'sentence.generate': seedCheck(seed);if(!Number.isInteger(count)||count<1||count>500)throw new Error('count must be 1–500');return Array.from({length:count},(_,i)=>generate({seed:(seed+i)>>>0,tense}));
     case 'sentence.vary': return varySentence({sentenceId,seed});
     case 'exercise.next': return publicExercise(makeExercise({seed,direction,tense,sentenceId}));

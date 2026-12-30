@@ -1,5 +1,5 @@
 (() => {
-  const VERSION = 'v006';
+  const VERSION = 'v007';
   const installButton = document.getElementById('install-app');
   const updateButton = document.getElementById('check-app-update');
   const status = document.getElementById('app-shell-status');

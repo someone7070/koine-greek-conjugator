@@ -59,7 +59,7 @@ test('direction, tense, discovery and bounded batch contract',()=>{
   assert.equal(q.answer,undefined);
   const ex=makeExercise(req);
   assert.equal(execute({op:'exercise.grade',...req,tiles:select(ex,ex.answer)}).correct,true);
-  assert.equal(execute({op:'capabilities.list'}).operations.length,5);
+  assert.equal(execute({op:'capabilities.list'}).operations.length,6);
 });
 
 test('variations preserve vocabulary and change grammatical form',()=>{

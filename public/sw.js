@@ -1,5 +1,5 @@
 /* Update the version with every release (see scripts/publish-pages.sh). */
-const CACHE = 'logos-koine-shell-v006';
+const CACHE = 'logos-koine-shell-v007';
 const PREFIX = 'logos-koine-shell-';
 const SCOPE = new URL(self.registration.scope);
 const SHELL = ['./', './index.html', './styles.css', './main.js', './pwa.js', './generator-core.js', './generator-ui.js', './pronunciation.js',
