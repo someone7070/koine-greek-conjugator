@@ -1,0 +1,54 @@
+import {makeExercise,gradeExercise} from './generator-core.js';
+const $=id=>document.getElementById(id);
+let direction='gr-en',tense='all',exercise=null,chosen=[],checked=false;
+const nextSeed=()=>crypto.getRandomValues(new Uint32Array(1))[0];
+function newExercise(seed=nextSeed()) {
+  exercise=makeExercise({seed,direction,tense});
+  chosen=[];checked=false;
+  $('gen-prompt').textContent=exercise.prompt;
+  $('gen-prompt').lang=direction==='gr-en'?'grc':'en';
+  $('gen-feedback').textContent='';
+  $('gen-feedback').className='feedback';
+  $('gen-analysis').hidden=true;
+  $('gen-analysis').replaceChildren();
+  render();
+}
+function render(){
+  $('gen-bank').replaceChildren();
+  $('gen-answer').replaceChildren();
+  function tile(parent,t,selected){
+    const b=document.createElement('button');
+    b.type='button';b.className='parser-word';b.textContent=t.text;b.lang=direction==='en-gr'?'grc':'en';
+    b.disabled=checked||(!selected&&chosen.includes(t.id));
+    b.onclick=()=>{if(selected)chosen=chosen.filter(id=>id!==t.id);else chosen.push(t.id);render();};
+    parent.append(b);
+  }
+  for (const id of chosen) tile($('gen-answer'),exercise.bank.find(t=>t.id===id),true);
+  for (const t of exercise.bank) tile($('gen-bank'),t,false);
+  $('gen-submit').disabled=checked||!chosen.length;
+  $('gen-reset').disabled=!chosen.length;
+  $('gen-reset').textContent=checked?'Retry':'Reset';
+}
+function submit(){
+  const result=gradeExercise(exercise,chosen);
+  checked=true;
+  $('gen-feedback').textContent=result.explanation;
+  $('gen-feedback').className='feedback '+(result.correct?'correct':'incorrect');
+  const answer=document.createElement('p');answer.lang='grc';answer.textContent=result.greek;
+  const english=document.createElement('p');english.textContent=result.english;
+  $('gen-analysis').append(answer,english);
+  const details=document.createElement('details');
+  const title=document.createElement('summary');title.textContent='Word-by-word analysis';details.append(title);
+  for(const t of result.analysis){
+    const line=document.createElement('p');line.textContent=t.text+' — '+Object.values(t.features).join(', ')+' · '+t.role;details.append(line);
+  }
+  $('gen-analysis').append(details);
+  $('gen-analysis').hidden=false;render();
+}
+export function openGenerator(){ if(!exercise)newExercise(); }
+$('gen-gr-en').onclick=()=>{direction='gr-en';$('gen-gr-en').classList.add('active');$('gen-en-gr').classList.remove('active');$('gen-gr-en').setAttribute('aria-pressed','true');$('gen-en-gr').setAttribute('aria-pressed','false');newExercise(exercise?.seed);};
+$('gen-en-gr').onclick=()=>{direction='en-gr';$('gen-en-gr').classList.add('active');$('gen-gr-en').classList.remove('active');$('gen-en-gr').setAttribute('aria-pressed','true');$('gen-gr-en').setAttribute('aria-pressed','false');newExercise(exercise?.seed);};
+$('gen-tense').onchange=e=>{tense=e.target.value;newExercise();};
+$('gen-submit').onclick=submit;
+$('gen-reset').onclick=()=>newExercise(exercise.seed);
+$('gen-next').onclick=()=>newExercise();
