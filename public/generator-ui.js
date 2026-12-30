@@ -1,8 +1,11 @@
+import {speakGreek} from './pronunciation.js';
 import {makeExercise,gradeExercise,varySentence} from './generator-core.js';
 const $=id=>document.getElementById(id);
 let direction='gr-en',tense='all',exercise=null,chosen=[],checked=false;
 const nextSeed=()=>crypto.getRandomValues(new Uint32Array(1))[0];
 function newExercise(seed=nextSeed(),sentenceId) {
+  globalThis.speechSynthesis?.cancel();
+  $('gen-speech-status').textContent='';
   exercise=makeExercise({seed,direction,tense,sentenceId});
   chosen=[];checked=false;
   $('gen-prompt').textContent=exercise.prompt;
@@ -14,6 +17,7 @@ function newExercise(seed=nextSeed(),sentenceId) {
   render();
 }
 function render(){
+  $('gen-speak').hidden=direction==='en-gr'&&!checked;
   $('gen-bank').replaceChildren();
   $('gen-answer').replaceChildren();
   function tile(parent,t,selected){
@@ -54,3 +58,5 @@ $('gen-reset').onclick=()=>newExercise(exercise.seed,exercise.sentenceId);
 $('gen-next').onclick=()=>newExercise();
 
 $('gen-vary').onclick=()=>{const seed=nextSeed();const variant=varySentence({sentenceId:exercise.sentenceId,seed});tense='all';$('gen-tense').value=tense;newExercise(seed,variant.id);};
+
+$('gen-speak').onclick=()=>{if(exercise&&(direction==='gr-en'||checked))speakGreek(exercise.sentence.greek,{onStatus:message=>$('gen-speech-status').textContent=message});};

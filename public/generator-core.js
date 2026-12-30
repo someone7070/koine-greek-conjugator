@@ -173,7 +173,7 @@ export function makeExercise({seed=0,direction='gr-en',tense='all',sentenceId}={
   // Keep a small vocabulary challenge, without crowding out grammar.
   for(const x of shuffle(distractors[direction],random).filter(x=>!used.has(normalize(x))).slice(0,2))add(x);
   const bank=shuffle([...answer,...extras].map((text,i)=>({id:'t'+i,text:normalize(text)})),rng((seed^0x5912AE34)>>>0));
-  return {id:'v004:'+seed+':'+direction+':'+tense+':'+sentence.id,seed,direction,tense,sentenceId:sentence.id,origin:'generated',prompt:greek?sentence.english:sentence.greek,bank,answer,accepted,sentence};
+  return {id:'v005:'+seed+':'+direction+':'+tense+':'+sentence.id,seed,direction,tense,sentenceId:sentence.id,origin:'generated',prompt:greek?sentence.english:sentence.greek,bank,answer,accepted,sentence};
 }
 export function publicExercise(exercise) {
   const {id,seed,direction,tense,sentenceId,origin,prompt,bank}=exercise;
@@ -187,7 +187,7 @@ export function gradeExercise(exercise,ids) {
   return {correct,selected,expected:exercise.answer,greek:exercise.sentence.greek,english:exercise.sentence.english,analysis:exercise.sentence.greekTokens,
     explanation:correct?'Correct.':'Not this target construction. Compare the example answer; other Greek word orders may be valid but are not all recognized yet.'};
 }
-export const capabilities={version:'v004',operations:[
+export const capabilities={version:'v005',operations:[
   {op:'capabilities.list',args:{}},
   {op:'sentence.generate',args:{seed:'uint32',count:'1–500 (optional)',tense:'all|present|aorist|future (optional)'}},
   {op:'sentence.vary',args:{sentenceId:'existing sentence ID',seed:'uint32'}},

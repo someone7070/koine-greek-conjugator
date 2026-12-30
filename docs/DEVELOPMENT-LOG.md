@@ -24,3 +24,6 @@ Added grammatical variation with preserved vocabulary, future tense, and headles
 Added same-vocabulary case, number, article and tense distractors in both directions; two secondary vocabulary distractors. No change to accepted constructions.
 
 Publication attempt #2111 passed all five tests but failed at commit due to missing Git author identity. Retrying with explicit per-command identity.
+
+## v005
+Optional Modern Greek device speech in experimental mode; polytonic normalization for speech only, Greek voice selection, no English-to-Greek answer audio before submission. Browser/voice availability and actual pronunciation require device testing. No paid service or new dependency.
