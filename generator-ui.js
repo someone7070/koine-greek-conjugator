@@ -1,9 +1,9 @@
-import {makeExercise,gradeExercise} from './generator-core.js';
+import {makeExercise,gradeExercise,varySentence} from './generator-core.js';
 const $=id=>document.getElementById(id);
 let direction='gr-en',tense='all',exercise=null,chosen=[],checked=false;
 const nextSeed=()=>crypto.getRandomValues(new Uint32Array(1))[0];
-function newExercise(seed=nextSeed()) {
-  exercise=makeExercise({seed,direction,tense});
+function newExercise(seed=nextSeed(),sentenceId) {
+  exercise=makeExercise({seed,direction,tense,sentenceId});
   chosen=[];checked=false;
   $('gen-prompt').textContent=exercise.prompt;
   $('gen-prompt').lang=direction==='gr-en'?'grc':'en';
@@ -46,9 +46,11 @@ function submit(){
   $('gen-analysis').hidden=false;render();
 }
 export function openGenerator(){ if(!exercise)newExercise(); }
-$('gen-gr-en').onclick=()=>{direction='gr-en';$('gen-gr-en').classList.add('active');$('gen-en-gr').classList.remove('active');$('gen-gr-en').setAttribute('aria-pressed','true');$('gen-en-gr').setAttribute('aria-pressed','false');newExercise(exercise?.seed);};
-$('gen-en-gr').onclick=()=>{direction='en-gr';$('gen-en-gr').classList.add('active');$('gen-gr-en').classList.remove('active');$('gen-en-gr').setAttribute('aria-pressed','true');$('gen-gr-en').setAttribute('aria-pressed','false');newExercise(exercise?.seed);};
+$('gen-gr-en').onclick=()=>{direction='gr-en';$('gen-gr-en').classList.add('active');$('gen-en-gr').classList.remove('active');$('gen-gr-en').setAttribute('aria-pressed','true');$('gen-en-gr').setAttribute('aria-pressed','false');newExercise(exercise?.seed,exercise?.sentenceId);};
+$('gen-en-gr').onclick=()=>{direction='en-gr';$('gen-en-gr').classList.add('active');$('gen-gr-en').classList.remove('active');$('gen-en-gr').setAttribute('aria-pressed','true');$('gen-gr-en').setAttribute('aria-pressed','false');newExercise(exercise?.seed,exercise?.sentenceId);};
 $('gen-tense').onchange=e=>{tense=e.target.value;newExercise();};
 $('gen-submit').onclick=submit;
-$('gen-reset').onclick=()=>newExercise(exercise.seed);
+$('gen-reset').onclick=()=>newExercise(exercise.seed,exercise.sentenceId);
 $('gen-next').onclick=()=>newExercise();
+
+$('gen-vary').onclick=()=>{const seed=nextSeed();const variant=varySentence({sentenceId:exercise.sentenceId,seed});tense='all';$('gen-tense').value=tense;newExercise(seed,variant.id);};

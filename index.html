@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/><meta name="description" content="Koine Greek flashcard and parser practice"/><meta name="theme-color" content="#1f5b58"/><link rel="manifest" href="./manifest.webmanifest"/><link rel="icon" href="./favicon.svg" type="image/svg+xml"/><link rel="apple-touch-icon" href="./icon-192.png"/><link rel="stylesheet" href="./styles.css"/><title>Logos · Koine Greek</title></head>
 <body>
 <div class="app-shell-bar">
-  <span>Logos · v002</span>
+  <span>Logos · v003</span>
   <div class="app-shell-actions">
     <button id="install-app" type="button" hidden>Install app</button>
     <button id="check-app-update" type="button">Check for updates</button>
@@ -18,14 +18,14 @@
 <section class="parser-screen generator-screen" id="generator-screen" hidden>
   <p class="question-label">Experimental sentence generator</p>
   <div class="parser-direction"><button class="direction active" id="gen-gr-en" aria-pressed="true">Greek → English</button><button class="direction" id="gen-en-gr" aria-pressed="false">English → Greek</button></div>
-  <label for="gen-tense">Tense: </label><select id="gen-tense"><option value="all">Mixed</option><option value="present">Present</option><option value="aorist">Aorist</option></select>
+  <label for="gen-tense">Tense: </label><select id="gen-tense"><option value="all">Mixed</option><option value="present">Present</option><option value="aorist">Aorist</option><option value="future">Future</option></select>
   <p class="sentence-prompt" id="gen-prompt"></p>
   <p class="parser-instruction">Generated practice, not Scripture. Tap words to build the translation.</p>
   <div class="parser-choices" id="gen-bank" aria-label="Word bank"></div>
   <div class="assembled gen-assembled" id="gen-answer" aria-label="Your answer" aria-live="polite"></div>
   <div class="feedback" id="gen-feedback" role="status"></div>
   <div id="gen-analysis" class="gen-analysis" hidden></div>
-  <div class="actions"><button class="secondary" id="gen-reset">Reset</button><button class="submit-button" id="gen-submit">Submit</button><button class="primary" id="gen-next">New sentence ↻</button></div>
+  <div class="actions"><button class="secondary" id="gen-reset">Reset</button><button class="submit-button" id="gen-submit">Submit</button><button class="secondary" id="gen-vary">Change grammatical form</button><button class="primary" id="gen-next">New sentence ↻</button></div>
 </section>
 <p class="quiet-note" id="quiet-note">A small starter set from the Gospel of John.</p>
 </main><script type="module" src="./main.js"></script><script src="./pwa.js" defer></script></body></html>
